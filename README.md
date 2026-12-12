@@ -1,4 +1,4 @@
-<!-- ===================== 顶部横幅（打字机 SVG，可改文字） ===================== -->
+[<!-- ===================== 顶部横幅（打字机 SVG，可改文字） ===================== -->
 <p align="center">
   <a href="https://github.com/Trollface1145">
     <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=34&duration=3000&pause=1000&center=true&vCenter=true&width=720&height=70&color=#7ee787&lines=Hi+%F0%9F%91%8B,+I'm+Trollface;Bottom-up+C/C+++Builder;Zero-Dependency+Wheel+Maker" alt="Banner" />
@@ -72,3 +72,4 @@
 
 <!-- 小彩蛋：汇编风格注释 -->
 <!-- .model tiny ; org 100h ; jmp trollface -->
+](https://feishu.doubao.com/drive/file/FbbMb14AIosWTLxCtwnc3SKx6Fb)
