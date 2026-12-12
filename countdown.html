@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekend Countdown · Trollface</title>
+  <style>
+    :root {
+      --bg-from: #eef2ff;
+      --bg-to: #f6f8fc;
+      --card: #ffffff;
+      --border: #e4e8ef;
+      --primary: #4f6ef7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --shadow: 0 10px 30px rgba(79, 110, 247, .12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg-from), var(--bg-to));
+      color: var(--text);
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+    .sub { color: var(--muted); font-size: 14px; }
+
+    /* 整排单位 */
+    .clock {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .digits {
+      display: flex;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .label {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* 翻牌单体 */
+    .flip-digit {
+      position: relative;
+      width: 62px;
+      height: 86px;
+      perspective: 400px;
+    }
+    .half {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      overflow: hidden;
+      background: var(--card);
+      backface-visibility: hidden;
+    }
+    .half span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 200%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .top {
+      top: 0;
+      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+    }
+    .bottom {
+      bottom: 0;
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 12px 12px;
+    }
+    .bottom span, .flip-bottom span { transform: translateY(-50%); }
+
+    /* 动画层默认隐藏 */
+    .flip-top, .flip-bottom { visibility: hidden; }
+
+    .anim-top {
+      visibility: visible;
+      z-index: 2;
+      transform-origin: bottom;
+      animation: flipTop .3s ease-in forwards;
+    }
+    .anim-bottom {
+      visibility: visible;
+      z-index: 3;
+      transform-origin: top;
+      animation: flipBottom .3s ease-out .3s forwards;
+    }
+    @keyframes flipTop {
+      from { transform: rotateX(0); }
+      to   { transform: rotateX(-90deg); }
+    }
+    @keyframes flipBottom {
+      from { transform: rotateX(90deg); }
+      to   { transform: rotateX(0); }
+    }
+
+    .done {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 700;
+      color: var(--primary);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .55; }
+    }
+    footer {
+      position: absolute;
+      bottom: 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>距离周末还有</h1>
+
+  <div id="clock" class="clock">
+    <div class="unit">
+      <div class="digits" id="d"></div>
+      <div class="label">Days</div>
+    </div>
+    <div class="unit">
+      <div class="digits" id="h"></div>
+      <div class="label">Hours</div>
+    </div>
+    <div class="unit">
+      <div class="digits" id="m"></div>
+      <div class="label">Minutes</div>
+    </div>
+    <div class="unit">
+      <div class="digits" id="s"></div>
+      <div class="label">Seconds</div>
+    </div>
+  </div>
+
+  <div id="status" class="sub"></div>
+  <footer>Trollface1145 · pure HTML / CSS / JS, zero dependency</footer>
+
+  <script>
+    // 构造一个翻牌数字位
+    function createFlipDigit(container) {
+      const el = document.createElement("div");
+      el.className = "flip-digit";
+      el.innerHTML =
+        '<div class="half top"><span class="v">0</span></div>' +
+        '<div class="half bottom"><span class="v">0</span></div>' +
+        '<div class="half flip-top"><span class="v">0</span></div>' +
+        '<div class="half flip-bottom"><span class="v">0</span></div>';
+      container.appendChild(el);
+
+      const top = el.querySelector(".top .v");
+      const bottom = el.querySelector(".bottom .v");
+      const flipTop = el.querySelector(".flip-top");
+      const flipBottom = el.querySelector(".flip-bottom");
+      const flipTopV = flipTop.querySelector(".v");
+      const flipBottomV = flipBottom.querySelector(".v");
+
+      let current = "0";
+
+      return {
+        set(val) {
+          if (val === current) return;
+          const old = current;
+          current = val;
+
+          // 上半保留旧值，下半直接给新值
+          top.textContent = old;
+          bottom.textContent = val;
+
+          // 翻牌层：旧值上翻，新值下翻
+          flipTopV.textContent = old;
+          flipBottomV.textContent = val;
+
+          restart(flipTop, "anim-top");
+          restart(flipBottom, "anim-bottom");
+
+          // 上半翻完后补成新值
+          setTimeout(() => { top.textContent = val; }, 300);
+        }
+      };
+    }
+
+    function restart(node, cls) {
+      node.classList.remove(cls);
+      void node.offsetWidth; // 强制重排以重启动画
+      node.classList.add(cls);
+    }
+
+    // 每个单位两位数字
+    function createUnit(id) {
+      const box = document.getElementById(id);
+      return [createFlipDigit(box), createFlipDigit(box)];
+    }
+
+    const units = {
+      d: createUnit("d"),
+      h: createUnit("h"),
+      m: createUnit("m"),
+      s: createUnit("s")
+    };
+
+    function setUnit(unit, text) {
+      unit[0].set(text[0]);
+      unit[1].set(text[1]);
+    }
+
+    // 目标：下一个周六 00:00；周六、周日视为周末
+    function nextWeekend() {
+      const now = new Date();
+      const day = now.getDay(); // 0=周日 6=周六
+      if (day === 0 || day === 6) return null;
+
+      const target = new Date(now);
+      target.setHours(0, 0, 0, 0);
+      target.setDate(now.getDate() + (6 - day)); // 周一~周五 → 周六
+      return target;
+    }
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    function tick() {
+      const target = nextWeekend();
+      const clock = document.getElementById("clock");
+      const status = document.getElementById("status");
+
+      if (target === null) {
+        clock.style.display = "none";
+        status.innerHTML = '<div class="done">今天就是周末</div>';
+        return;
+      }
+
+      const diff = target - new Date();
+      if (diff <= 0) {
+        clock.style.display = "none";
+        status.innerHTML = '<div class="done">今天就是周末</div>';
+        return;
+      }
+
+      clock.style.display = "flex";
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor(diff / 3600000) % 24;
+      const m = Math.floor(diff / 60000) % 60;
+      const s = Math.floor(diff / 1000) % 60;
+
+      setUnit(units.d, pad(d));
+      setUnit(units.h, pad(h));
+      setUnit(units.m, pad(m));
+      setUnit(units.s, pad(s));
+      status.textContent = "目标时间：" + target.toLocaleString("zh-CN");
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
