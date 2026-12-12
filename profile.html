@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trollface1145 - 个人主页</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f0f4ff 0%, #e6ecff 100%);
+        padding: 60px 20px;
+        color: #333;
+    }
+
+    .card {
+        max-width: 720px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(79, 110, 247, 0.12);
+        overflow: hidden;
+    }
+
+    .banner {
+        height: 160px;
+        background: linear-gradient(90deg, #4f6ef7 0%, #7c92ff 100%);
+        position: relative;
+    }
+
+    .avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: #fff;
+        color: #4f6ef7;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 100px;
+        text-align: center;
+        position: absolute;
+        left: 40px;
+        bottom: -50px;
+        border: 4px solid #fff;
+    }
+
+    .info {
+        padding: 70px 40px 40px;
+    }
+
+    .name {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2a3f80;
+        margin-bottom: 8px;
+    }
+
+    .bio {
+        font-size: 16px;
+        color: #667;
+        margin-bottom: 6px;
+    }
+
+    .slogan {
+        font-size: 14px;
+        color: #4f6ef7;
+        margin-bottom: 32px;
+        letter-spacing: 1px;
+    }
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2a3f80;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #e6ecff;
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 32px;
+    }
+
+    .tag {
+        padding: 6px 14px;
+        background: #f0f4ff;
+        color: #4f6ef7;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f2f8;
+        font-size: 15px;
+    }
+
+    .contact-item:last-child {
+        border-bottom: none;
+    }
+
+    .contact-label {
+        width: 60px;
+        color: #667;
+    }
+
+    .contact-value {
+        color: #2a3f80;
+        text-decoration: none;
+    }
+
+    .contact-value:hover {
+        color: #4f6ef7;
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+        <div class="banner">
+            <div class="avatar">T</div>
+        </div>
+        <div class="info">
+            <div class="name">Trollface1145</div>
+            <div class="bio">沉迷底层造轮子的初中生开发者</div>
+            <div class="slogan">纯原生 · 零依赖 · 从寄存器写到 Web</div>
+
+            <div class="section-title">技术栈</div>
+            <div class="tags">
+                <span class="tag">ASM</span>
+                <span class="tag">C</span>
+                <span class="tag">C++</span>
+                <span class="tag">WinSock2</span>
+                <span class="tag">HTTP 解析</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">Loyal Framework</span>
+            </div>
+
+            <div class="section-title">联系方式</div>
+            <div class="contact-item">
+                <span class="contact-label">邮箱</span>
+                <a class="contact-value" href="mailto:example@mail.com">laogudong_123@qq.com</a>
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">QQ</span>
+                <span class="contact-value">2166439786</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
